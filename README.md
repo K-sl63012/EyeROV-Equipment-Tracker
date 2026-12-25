@@ -60,7 +60,7 @@ EyeROV-Equipment-Tracker/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/K-sl63012/EyeROV-Equipment-Tracker.git
 cd EyeROV-Equipment-Tracker
 ```
 
