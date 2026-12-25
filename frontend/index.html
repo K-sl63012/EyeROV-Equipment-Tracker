@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EyeROV | Equipment Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>EyeROV</h1>
+            <p>Equipment Management System</p>
+        </div>
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            Live System
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <div>
+                <h2>Equipment Dashboard</h2>
+                <p>Monitor and manage your equipment in real time.</p>
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>Total Equipment</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="summary-card available-card">
+                <p>Available</p>
+                <h2 id="availableCount">0</h2>
+            </div>
+
+            <div class="summary-card inuse-card">
+                <p>In Use</p>
+                <h2 id="inUseCount">0</h2>
+            </div>
+
+            <div class="summary-card maintenance-card">
+                <p>Maintenance</p>
+                <h2 id="maintenanceCount">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Equipment Form -->
+        <section class="panel">
+            <div class="panel-heading">
+                <h2 id="formTitle">Add New Equipment</h2>
+            </div>
+
+            <form id="equipmentForm">
+                <input type="hidden" id="equipmentId">
+
+                <div class="form-grid">
+                    <div>
+                        <label for="name">Equipment Name</label>
+                        <input type="text" id="name" placeholder="Enter equipment name" required>
+                    </div>
+
+                    <div>
+                        <label for="type">Equipment Type</label>
+                        <input type="text" id="type" placeholder="Enter equipment type" required>
+                    </div>
+
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="Available">Available</option>
+                            <option value="In Use">In Use</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton">
+                        Add Equipment
+                    </button>
+
+                    <button type="button" id="cancelButton" class="cancel-button" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Equipment Table -->
+        <section class="panel">
+            <div class="panel-heading table-heading">
+                <div>
+                    <h2>Equipment Inventory</h2>
+                    <p>View and manage all registered equipment.</p>
+                </div>
+
+                <input type="search" id="searchInput" placeholder="Search equipment...">
+            </div>
+
+            <p id="equipmentCount">Loading equipment...</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Equipment Name</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="equipmentList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        EyeROV Equipment Tracker | Real-Time Equipment Monitoring
+    </footer>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
